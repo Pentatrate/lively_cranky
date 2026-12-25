@@ -1,0 +1,63 @@
+[manifest]
+dump_lua = true
+priority = 2147483643 # 2147483647 - 4
+version = "1.0.0"
+
+# Track paddles ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''em.draw()'''
+payload = '''
+local paddle1, paddleC1 = utilitools.files.ease_list.easing.getEase("paddles", 1, cs.editorBeat, nil, nil)
+for i = 1, 8 do
+	if mods.lively_cranky.config.currentPaddle then
+		local paddle, paddleC = unpack(i == 1 and { paddle1, paddleC1 } or { utilitools.files.ease_list.easing.getEase("paddles", i, cs.editorBeat, nil, nil) })
+		self.p.paddles[i].enabled = paddle.enabled
+		self.p.paddles[i].paddleSize = paddle.newWidth
+		self.p.paddles[i].baseAngle = paddle.newAngle
+		self.p.paddles[i].paddleWidth = mods.lively_cranky.config.currentPaddleHeight and paddle1.newHeight or 11
+	else
+		self.p.paddles[i].enabled = i == 1
+		self.p.paddles[i].paddleSize = 70
+		self.p.paddles[i].baseAngle = 0
+		self.p.paddles[i].paddleWidth = 11
+	end
+end
+'''
+position = "before"
+target = "states/Editor.lua"
+times = 1
+
+# Update lively cranky ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''st:setUpdate(function(self, dt)'''
+payload = '''
+	utilitools.files.lively_cranky.livelyCranky.update()'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+# Lively cranky ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== ===== =====
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''function st:stopLevel()'''
+payload = '''
+	utilitools.files.lively_cranky.livelyCranky.startAnim("afterPlaytest")'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
+
+[[patches]]
+[patches.pattern]
+match_indent = true
+pattern = '''
+self.errorHeader = "An error has occured during playback."
+self:stopLevel()'''
+payload = '''utilitools.files.lively_cranky.livelyCranky.startAnim("afterError")'''
+position = "after"
+target = "states/Editor.lua"
+times = 1
