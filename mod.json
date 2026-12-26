@@ -1,7 +1,7 @@
 {
 	"id": "lively_cranky",
 	"name": "Lively Cranky",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"author": "Pentatrate",
 	"description": "Breathes life into cranky in the editor.\nShows current paddle and player sprite values.",
 	"config": {},

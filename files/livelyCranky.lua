@@ -126,6 +126,8 @@ end
 
 function livelyCranky.update()
 	if not cs.editMode then return end
+	if not cs.p then return end
+
 	livelyCranky.time = love.timer.getTime()
 	if livelyCranky.anim then livelyCranky.animDuration = livelyCranky.time - livelyCranky.animStart end
 	local undo = utilitools.files.undo.undo
