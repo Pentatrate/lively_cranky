@@ -17,11 +17,15 @@ for i = 1, 8 do
 		self.p.paddles[i].paddleSize = paddle.newWidth
 		self.p.paddles[i].baseAngle = paddle.newAngle
 		self.p.paddles[i].paddleWidth = mods.lively_cranky.config.currentPaddleHeight and paddle1.newHeight or 11
+		self.p.paddles[i].color = paddle.color ~= -1 and paddle.color or nil
+		self.p.paddles[i].paddleLock = paddle.paddleLock ~= -1 and paddle.paddleLock or nil
 	else
 		self.p.paddles[i].enabled = i == 1
 		self.p.paddles[i].paddleSize = 70
 		self.p.paddles[i].baseAngle = 0
 		self.p.paddles[i].paddleWidth = 11
+		self.p.paddles[i].color = nil
+		self.p.paddles[i].paddleLock = nil
 	end
 end
 '''
